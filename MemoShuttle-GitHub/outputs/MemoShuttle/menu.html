@@ -1,0 +1,556 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#070510">
+<title>MemoShuttle</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--sun:#ffda33;--soft:#aba4bd;--line:#ffffff1a;--tile:#1c172b}
+body{margin:0;color:#faf8ff;background:#07060d;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 75% 46% at 50% 20%,#2c125a80,transparent),linear-gradient(165deg,#07050f,#0e0919 45%,#060609)}
+#sky:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 49% 35% at 23% 41%,#6916dc38,transparent),radial-gradient(ellipse 42% 33% at 85% 22%,#7535fb40,transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,7%) scale(1.13)}}
+@media(prefers-reduced-motion:reduce){#sky:before{animation:none}}
+#sky i{position:absolute;background:white;border-radius:100%}
+main{position:relative;max-width:540px;padding:18px 18px calc(38px + env(safe-area-inset-bottom));margin:auto}
+header,header div,.bar,.actions,.stat,.select,.viewerhead{display:flex;align-items:center}
+header,.bar,.viewerhead{justify-content:space-between}
+header strong{font-size:20px;letter-spacing:-.7px}strong em{color:var(--sun);font-style:normal}
+header div{gap:7px}#who{max-width:28vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:#ddd5f7}
+svg{display:block;flex-shrink:0}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,a,.select{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--tile);border-radius:15px;min-height:46px;padding:10px 14px;text-decoration:none;font-weight:600}
+button:active,a:active,.select:active{transform:scale(.97)}button:disabled{opacity:.55}
+.icon{padding:0;width:38px;min-height:38px;background:#ffffff0b;border:1px solid var(--line);border-radius:50%}
+.primary,.select{color:#1a1100;background:linear-gradient(115deg,#ffe464,#ffca0b);box-shadow:0 6px 26px #ffcd001a;font-weight:700}
+p{margin:8px 0;color:var(--soft);line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+#status{font-size:13px;margin:12px auto;text-align:center;color:#ffdf97}
+#status:empty,#notice:empty{display:none}
+#signin{max-width:355px;margin:5vh auto;text-align:center}
+.logo{object-fit:cover;mix-blend-mode:screen;pointer-events:none;mask-image:radial-gradient(ellipse 66% 64%,#000 56%,transparent 99%);-webkit-mask-image:radial-gradient(ellipse 66% 64%,#000 56%,transparent 99%)}
+#signin img{width:184px;height:135px;object-position:50% 46%}
+h1{font-size:27px;letter-spacing:-1px;margin:14px 0 8px}
+#signin label{display:block;text-align:left;color:#c5bdd7;font-size:14px;margin-top:20px}
+input{display:block;background:#110d1f;border:1px solid #ffffff25;border-radius:14px;padding:15px;width:100%;margin-top:7px;font-size:17px}
+input:focus{outline:2px solid #9966ed}
+#signin button{margin-top:20px;width:100%;height:52px}
+#meter{width:258px;height:219px;position:relative;margin:1px auto 0;text-align:center}
+#meter>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#meter .logo{position:absolute;left:64px;top:44px;width:130px;height:82px;object-position:50% 44%}
+#pct{position:absolute;top:117px;left:0;right:0;font-size:36px;font-weight:680;letter-spacing:-1.6px}
+#meter small{position:absolute;top:162px;color:#cec2ed;left:0;right:0;font-size:13px}
+#arc{filter:drop-shadow(0 0 6px #ffc92880);transition:stroke-dasharray .6s}
+.stat{justify-content:center;gap:0;margin:-14px auto 18px;font-size:13px;color:#bbb2ce}
+.stat>div{flex:1;text-align:center}.stat>div+div{border-left:1px solid #ffffff26}
+.stat b{display:block;font-weight:650;font-size:16px;margin-top:5px;color:white;font-variant-numeric:tabular-nums}
+.select{position:relative;width:min(100%,302px);height:50px;margin:0 auto;overflow:hidden;cursor:pointer;font-size:16px}
+.select input{position:absolute;inset:0;margin:0;opacity:0;height:100%;cursor:pointer}
+#picked{text-align:center;font-size:13px;margin:8px 0 15px}
+#upload{width:100%;margin:12px auto}
+#notice,#hint{color:#ded6f7;text-align:center}
+progress{width:100%;accent-color:var(--sun);margin-top:12px}
+nav{display:flex;background:#ffffff09;border:1px solid var(--line);border-radius:16px;padding:4px;gap:3px;margin:18px 0 13px}
+nav button{font-size:14px;background:none;color:#b9b0cd;flex:1;min-height:38px;padding:6px 2px;gap:6px;border-radius:12px}
+nav small{font-size:11px;font-weight:500;opacity:.8}
+nav button.active{background:#39244f;color:#fff;box-shadow:inset 0 0 0 1px #bc83ff40}
+#files.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#files button{width:100%;text-align:left;overflow-wrap:anywhere;background:linear-gradient(150deg,#241936,#13111d);margin:6px 0;justify-content:start;padding:14px}
+#files.grid button{margin:0;aspect-ratio:1;position:relative;padding:0;overflow:hidden;border-radius:11px;font-size:12px;justify-content:center;text-align:center}
+.grid img{display:block;width:100%;height:100%;object-fit:cover}.grid span{position:absolute;bottom:7px;left:7px;padding:4px 6px;background:#080712aa;border-radius:6px;color:white}
+#files:empty:after{display:block;content:"Здесь пока пусто";text-align:center;padding:32px;color:var(--soft)}
+#files:not(.grid){text-align:center;color:#ccc4df;font-size:14px}
+#out{background:none;color:#aaa0c0;font-size:13px;min-height:40px;margin:14px auto}
+#overlay{position:fixed;inset:0;background:#06050bf7;z-index:5;overflow:auto;overscroll-behavior:contain}
+.viewer{max-width:650px;margin:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.viewerhead{gap:14px;margin-bottom:16px}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+#close{flex-shrink:0}#preview{display:grid;place-items:center;min-height:26vh;max-height:58dvh;overflow:hidden;border-radius:16px;background:#000}
+#preview img,#preview video{width:100%;max-height:58dvh;object-fit:contain;display:block}
+#preview:empty{display:none}#message{text-align:center}
+.actions{flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.actions>*{flex:1 1 158px}#share,#download{flex-basis:100%}
+#original{background:none;color:#d9b7ff;margin:3px auto;font-size:13px;min-height:36px}
+#live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7de5b1;box-shadow:0 0 8px #80ffaa66}
+#remove{margin:12px auto 0;color:#ff9baf;background:#ff617815;width:100%}
+#confirmBox{margin-top:14px;padding:14px;border:1px solid #ff7b983d;border-radius:16px;background:#231522}
+#confirmBox p{color:#ffe7ed;margin:0}
+#confirmBox .actions>*{flex:1 1 105px}
+#erase{background:#ff8399;color:#270711}
+#deleteError{color:#ffafbe;text-align:center}
+</style></head><body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<header><strong>Memo<em>Shuttle</em></strong>
+<div id="tools" hidden><span id="live"></span><span id="who"></span>
+<button class="icon" id="ping" aria-label="Обновить список"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button></div></header>
+<p id="status" role="status"></p>
+<form id="signin" method="post" action="/api/login">
+<img class="logo" src="/shuttle.png" alt="">
+<h1>Вход в хранилище</h1>
+<p>Используйте логин и пароль, которые вы создали на компьютере.</p>
+<label>Логин<input name="name" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Войти</button></form>
+<section id="panel" hidden>
+<div id="storage" hidden>
+<div id="meter">
+<svg viewBox="0 0 258 219" fill="none" aria-hidden="true">
+<defs><linearGradient id="track" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b274ff"/><stop offset="1" stop-color="#502593"/></linearGradient>
+<linearGradient id="sun"><stop stop-color="#ffb400"/><stop offset="1" stop-color="#fff28c"/></linearGradient></defs>
+<ellipse cx="129" cy="111" rx="149" ry="31" transform="rotate(-20 129 111)" stroke="#b57dfa" stroke-opacity=".23"/>
+<path id="base" d="M62 190 A99 99 0 1 1 196 190" stroke="url(#track)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<path d="M53 198 A111 111 0 1 1 205 198" stroke="#ded0fc" stroke-opacity=".38" stroke-width="3" stroke-dasharray="1 9"/>
+<path id="arc" d="M62 190 A99 99 0 1 1 196 190" stroke="url(#sun)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+<circle cx="238" cy="49" r="3" fill="#ffda33"/><path d="M9 85l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#ffc900"/>
+</svg><img class="logo" src="/shuttle.png" alt=""><div id="pct"></div><small>занято</small></div>
+<div class="stat" id="space"><div>Занято<b id="used"></b></div><div>Свободно<b id="free"></b></div><div>Всего<b id="limit"></b></div></div>
+<label class="select"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Выбрать файл<input id="pick" type="file"></label><p id="picked">До 2 ГБ за файл</p>
+<button id="upload" hidden>Загрузить на компьютер</button>
+<div id="normal"></div>
+<nav><button data-tab="photo">Фото <small></small></button><button data-tab="video">Видео <small></small></button><button data-tab="other">Файлы <small></small></button></nav>
+<div id="files"></div></div>
+<button id="out">Выйти из аккаунта</button></section>
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="title" hidden><div class="viewer">
+<div class="viewerhead"><div id="title"></div><button id="close" class="icon" aria-label="Закрыть">✕</button></div>
+<div id="preview"></div><p id="message"></p><button id="original" hidden>Смотреть оригинал</button>
+<div id="modalProgress"><div id="transfer"><progress id="progress" max="1" value="0" hidden></progress><p id="notice" role="status"></p></div></div>
+<div class="actions"><button id="download" class="primary">Скачать оригинал</button><button id="share" class="primary" hidden>Поделиться</button>
+<a id="save" hidden>Скачать в браузере</a><button id="browser" hidden>Открыть в Safari</button></div>
+<p id="hint" hidden></p>
+<button id="remove" hidden></button>
+<div id="confirmBox" role="group" aria-labelledby="question" hidden>
+<p id="question"></p>
+<div class="actions"><button id="keep">Отмена</button><button id="erase">Удалить</button></div>
+</div>
+<p id="deleteError" role="alert" hidden></p></div></div>
+</main><script>
+
+try{window.TelegramWebviewProxy?.postEvent('web_app_ready','""')}catch(e){}
+const el=id=>document.getElementById(id);
+let token='',busy=false,fast=false,pipeline=false,tab='photo',items=[],generation=0;
+const inside=!!window.TelegramWebviewProxy||location.hash.includes('tgWebApp');
+const cache=new Map();
+const types={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',heic:'image/heic',heif:'image/heif',gif:'image/gif',webp:'image/webp',avif:'image/avif',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',avi:'video/x-msvideo',mkv:'video/x-matroska'};
+function mime(f){const ext=f.title.split('.').pop().toLowerCase();return Object.hasOwn(types,ext)?types[ext]:'application/octet-stream'}
+function kind(f){return mime(f).startsWith('image/')?'photo':mime(f).startsWith('video/')?'video':'other'}
+
+function reset(){
+ dismiss();el('tools').hidden=true;
+ generation++;items=[];cache.clear();
+ clearDownload();el('files').replaceChildren();el('pick').value='';el('storage').hidden=true;el('notice').textContent='';
+ token='';el('panel').hidden=true;el('signin').hidden=false;
+ el('who').textContent='';el('signin').reset();picked();
+}
+async function request(action,body={}){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),105000);
+ try{
+ const res=await fetch('/api/'+action,{method:'POST',signal:ctl.signal,cache:'no-store',redirect:'error',
+ headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+ if(res.status===429)throw Error('Слишком много попыток. Подождите минуту.');
+ if(!res.ok)throw Error('Сервер временно недоступен.');
+ const data=await res.json();
+ if(data.expired){reset();throw Error('Сеанс завершён. Войдите снова.')}
+ if(data.error)throw Error(data.error);
+ return data;
+ }finally{clearTimeout(timer)}
+}
+
+const BLOCK=192*1024;
+let downloaded=null,objectURL='',grant='',until=0;
+function clearDownload(){
+ el("browser").dataset.large="";
+ if(objectURL)URL.revokeObjectURL(objectURL);
+ objectURL='';grant='';el('preview').replaceChildren();el('browser').hidden=true;el('hint').hidden=true;
+ downloaded=null;el('save').hidden=true;el('save').removeAttribute('href');el('share').hidden=true;
+}
+function pretty(n){
+ let i=0;
+ while(n>=1024&&i<3){n/=1024;i++}
+ return Number(n.toFixed(2)).toString().replace('.',',')+' '+['Б','КБ','МБ','ГБ'][i];
+}
+async function rpc(action,body){
+ const res=await request(action,body);
+ if(res.offline)throw Error('Компьютер не отвечает. Проверьте подключение.');
+ const data=res.payload;
+ if(!data||data.error)throw Error(data?.error||'Ошибка передачи');
+ return data;
+}
+function progress(done,total){
+ el('progress').hidden=false;el('progress').value=done/total;
+ el('notice').textContent=pretty(done)+' из '+pretty(total);
+}
+function encode(bytes){
+ let str='';
+ for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(str);
+}
+async function upload(){
+ const f=el('pick').files[0];
+ if(!f||!f.size||f.size>2147483648)throw Error('Выберите непустой файл до 2 ГБ.');
+ if(!pipeline&&f.size>16*1048576)throw Error('Для файлов больше 16 МБ запустите версию 8 на компьютере.');
+ tab=kind({title:f.name});
+ const step=fast?4*BLOCK:BLOCK;
+ const {id}=await rpc('begin',{title:f.name,size:f.size});
+ const requests=new Set(),sent=new Map();
+ let next=0,confirmed=0,failure=null;
+ const start=performance.now();
+ function show(){
+  const moving=Array.from(sent.values()).reduce((a,b)=>a+b,0);
+  progress(confirmed,f.size);
+  const elapsed=(performance.now()-start)/1000;
+  const rate=elapsed>=1&&confirmed?' · '+pretty(confirmed/elapsed)+'/с':'';
+  el('notice').textContent='На ПК: '+pretty(confirmed)+' из '+pretty(f.size)+rate+
+   (moving?' · В пути: '+pretty(moving):'');
+ }
+ function write(pos,end){
+  return new Promise((resolve,reject)=>{
+   const xhr=new XMLHttpRequest();
+   requests.add(xhr);
+   xhr.open('POST','/api/write');
+   xhr.timeout=120000;
+   xhr.setRequestHeader('Authorization','Bearer '+token);
+   xhr.setRequestHeader('X-File',id);
+   xhr.setRequestHeader('X-Offset',String(pos));
+   xhr.setRequestHeader('Content-Type','application/octet-stream');
+   xhr.upload.onprogress=e=>{sent.set(pos,e.loaded);show()};
+   xhr.onloadend=()=>requests.delete(xhr);
+   xhr.onerror=xhr.ontimeout=xhr.onabort=()=>reject(Error('Связь прервалась. Повторите загрузку.'));
+   xhr.onload=()=>{
+    try{
+     if(xhr.status!==200)throw Error('Сервер не подтвердил запись.');
+     const d=JSON.parse(xhr.responseText);
+     if(d.expired){reset();throw Error('Войдите заново.')}
+     if(!d.payload||d.payload.error)throw Error(d.payload?.error||'Компьютер не ответил.');
+     resolve(d.payload);
+    }catch(e){reject(e)}
+   };
+   xhr.send(f.slice(pos,end));
+  });
+ }
+ async function worker(){
+  while(next<f.size&&!failure){
+   const pos=next,end=Math.min(pos+step,f.size);
+   next=end;
+   try{
+    let ack;
+    if(fast)ack=await write(pos,end);
+    else ack=await rpc('put',{id,pos,data:encode(new Uint8Array(await f.slice(pos,end).arrayBuffer()))});
+    if((pipeline?ack.end:ack.received)!==end)throw Error('Не удалось подтвердить запись.');
+    sent.delete(pos);confirmed+=end-pos;show();
+   }catch(e){
+    if(!failure)failure=e;
+    for(const req of requests)req.abort();
+   }
+  }
+ }
+ show();
+ await Promise.all(Array.from({length:pipeline?4:1},worker));
+ if(failure){
+  if(token)rpc('cancel',{id}).catch(()=>{});
+  throw failure;
+ }
+ el('pick').value='';picked();el('notice').textContent='Записано на ПК: '+f.name+' · '+pretty(f.size);
+}
+let selected=null,serial=0,downloadCtl=null;
+function sky(){
+ let seed=497;
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ for(let i=0;i<78;i++){
+  const star=document.createElement('i'),size=rand()*1.7+.6;
+  star.style.cssText='top:'+rand()*100+'%;left:'+rand()*100+'%;width:'+size+'px;height:'+size+'px;opacity:'+(rand()*.5+.14);
+  if(i%6===0)star.style.background='#ffda33';
+  el('sky').append(star);
+ }
+}
+sky();el('normal').append(el('transfer'));
+function stopPlayback(){
+ serial++;
+ const video=el('preview').querySelector('video');
+ if(video){video.pause();video.removeAttribute('src');video.load()}
+ el('preview').replaceChildren();
+}
+function dismiss(){
+ stopPlayback();clearDownload();selected=null;
+ el('remove').hidden=el('confirmBox').hidden=el('deleteError').hidden=true;
+ document.body.style.overflow='';el('overlay').hidden=true;
+ el('normal').append(el('transfer'));el('notice').textContent='';
+ el('message').textContent='';el('original').hidden=true;
+}
+function modal(title){
+ el('title').textContent=title;el('modalProgress').append(el('transfer'));
+ el('overlay').hidden=false;document.body.style.overflow='hidden';
+ el('overlay').scrollTop=0;el('close').focus();
+}
+function openItem(f){
+ if(busy)return;
+ dismiss();selected=f;modal(f.title);
+ el('download').hidden=false;el('download').textContent='Скачать оригинал · '+pretty(f.size);
+ if(kind(f)==='other'){el('message').textContent='Файл · '+pretty(f.size);return}
+ el('remove').textContent=kind(f)==='photo'?'Удалить фото':'Удалить видео';
+ el('remove').hidden=false;
+ showMedia(f,false);
+}
+async function showMedia(f,original){
+ stopPlayback();
+ const current=serial,preview=el('preview'),msg=el('message');
+ if(cache.get(f.id)){
+  const img=new Image();img.src='data:image/jpeg;base64,'+cache.get(f.id);img.alt=f.title;preview.append(img);
+ }
+ el('original').hidden=original;
+ msg.textContent='Подключаемся к компьютеру…';
+ try{
+  let d;
+  while(current===serial){
+   d=await request('view',{id:f.id,original});
+   if(current!==serial)return;
+   if(d.offline)throw Error('Компьютер отключён.');
+   if(!d.wait)break;
+   msg.textContent='Компьютер готовит лёгкую копию для просмотра…';
+   await new Promise(resolve=>setTimeout(resolve,1500));
+  }
+  if(current!==serial)return;
+  if(!d?.url)throw Error('Не удалось открыть файл.');
+  const media=document.createElement(d.video?'video':'img');
+  const label=d.lite?'Предпросмотр':'Оригинал';
+  const update=text=>{if(current===serial)msg.textContent=text};
+  el('original').hidden=!d.lite;
+  update('Загружаем для просмотра…');
+  media.onerror=()=>update('Этот формат не удалось воспроизвести. Можно скачать оригинал.');
+  if(d.video){
+   media.controls=true;media.playsInline=true;media.preload='metadata';
+   if(cache.has(f.id))media.poster='data:image/jpeg;base64,'+cache.get(f.id);
+   media.onloadedmetadata=()=>update(label+' · Нажмите ▶ для просмотра');
+   media.onwaiting=()=>update('Буферизация…');media.onplaying=()=>update(label);
+   media.onpause=()=>update(label);
+   media.src=d.url;preview.replaceChildren(media);
+  }else{
+   media.alt=f.title;
+   media.onload=()=>{if(current===serial){preview.replaceChildren(media);update(label)}};
+   media.src=d.url;
+  }
+ }catch(e){if(current===serial)msg.textContent=e.message}
+}
+el('remove').onclick=()=>{
+ if(!selected||busy||kind(selected)==='other')return;
+ el('preview').querySelector('video')?.pause();
+ el('remove').hidden=el('deleteError').hidden=true;
+ el('question').textContent='Удалить «'+selected.title+'» из хранилища на компьютере? Восстановить через MemoShuttle нельзя. Копии на телефоне останутся.';
+ el('confirmBox').hidden=false;
+ el('keep').focus();
+ el('confirmBox').scrollIntoView({block:'nearest'});
+};
+el('keep').onclick=()=>{
+ el('confirmBox').hidden=true;
+ el('remove').hidden=false;
+ el('remove').focus();
+};
+el('erase').onclick=()=>{
+ if(selected&&!busy&&!el('confirmBox').hidden)run('delete',selected);
+};
+el('close').onclick=()=>{
+ if(downloadCtl){downloadCtl.abort();return}
+ if(!busy)dismiss();
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy&&!el('overlay').hidden)dismiss()});
+el('original').onclick=()=>showMedia(selected,true);
+el('download').onclick=()=>{if(selected&&!busy){if(!el('confirmBox').hidden)el('keep').click();stopPlayback();el('original').hidden=true;el('message').textContent='';run('download',selected)}};
+function picked(){
+ const f=el('pick').files[0];
+ el('upload').hidden=!f;el('picked').textContent=f?f.name+' · '+pretty(f.size):'До 2 ГБ за файл';
+}
+el('pick').onchange=picked;
+function meter(data){
+ const pct=Math.min(100,100*data.used/data.limit);
+ el('arc').setAttribute('stroke-dasharray',pct+' 100');
+ el('arc').style.opacity=pct?1:0;
+ el('pct').textContent=(pct>0&&pct<0.1?'<0,1':Number(pct.toFixed(1)).toString().replace('.',','))+'%';
+ for(const key of ['used','free','limit'])el(key).textContent=pretty(data[key]);
+}
+
+function render(){
+ const rev=++generation,container=el('files');
+ for(const b of document.querySelectorAll('[data-tab]'))b.querySelector('small').textContent=items.filter(f=>kind(f)===b.dataset.tab).length;
+ const list=items.filter(f=>kind(f)===tab);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ container.className=tab==='other'||!list.length?'':'grid';
+ container.replaceChildren();
+ if(!list.length)container.textContent='Здесь пока пусто';
+ const queue=[];
+ for(const f of list){
+  const button=document.createElement('button');
+  button.setAttribute('aria-label',f.title+' · '+pretty(f.size));
+  button.textContent=f.title+' · '+pretty(f.size);
+  button.onclick=()=>openItem(f);
+  container.append(button);
+  if(tab!=='other'&&fast)queue.push([f,button]);
+ }
+ async function next(){
+  while(rev===generation&&queue.length){
+   const [f,b]=queue.shift();
+   try{
+    let jpeg=cache.get(f.id);
+    if(!jpeg){
+     jpeg=(await rpc('thumb',{id:f.id})).jpeg;
+     if(rev!==generation)return;
+     if(!jpeg)continue;
+     cache.set(f.id,jpeg);
+    }
+    const img=new Image();img.alt=f.title;img.src='data:image/jpeg;base64,'+jpeg;
+    b.replaceChildren(img);
+    if(tab==='video'){const icon=document.createElement('span');icon.textContent='▶';b.append(icon)}
+   }catch{}
+  }
+ }
+ next();
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;clearDownload();el('notice').textContent='';render()});
+async function receive(ticket){
+ const ctl=new AbortController();
+ downloadCtl=ctl;
+ el('close').disabled=false;
+ let timer;
+ function arm(){clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),105000)}
+ arm();
+ try{
+ const r=await fetch('/api/redeem',{method:'POST',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+ticket,'Content-Type':'application/json'},body:'{}',signal:ctl.signal});
+ if(!r.ok||!r.headers.get('X-Title'))throw Error('Не удалось получить оригинал. Откройте его ещё раз.');
+ const title=new TextDecoder().decode(Uint8Array.from(atob(r.headers.get('X-Title')),c=>c.charCodeAt(0)));
+ const total=Number(r.headers.get('Content-Length'));
+ const reader=r.body.getReader(),parts=[];let n=0,group=[],bytes=0,last=0;
+ const start=performance.now();
+ while(true){
+  const {done,value}=await reader.read();
+  if(done)break;
+  arm();group.push(value);bytes+=value.byteLength;n+=value.byteLength;
+  if(bytes>=4194304){parts.push(new Blob(group));group=[];bytes=0}
+  const now=performance.now();
+  if(now-last>150||n===total){
+   last=now;progress(n,total||n);
+   if(now-start>=1000)el('notice').textContent+=' · '+pretty(n*1000/(now-start))+'/с';
+  }
+ }
+ if(!n||(total&&n!==total))throw Error('Передача прервалась.');
+ if(group.length)parts.push(new Blob(group));
+ downloaded=new File(parts,title,{type:mime({title})});
+ objectURL=URL.createObjectURL(downloaded);
+ if(busy)el('close').disabled=true;
+ const category=kind({title});
+ if(category!=='other'){
+  const media=document.createElement(category==='photo'?'img':'video');
+  if(category==='video'){media.controls=true;media.playsInline=true}
+  media.src=objectURL;media.onerror=()=>media.remove();el('preview').replaceChildren(media);
+ }
+ if(!inside){
+  el('save').href=objectURL;el('save').download=title;el('save').hidden=false;
+ }
+ let ok=false;
+ try{ok=!!navigator.share&&navigator.canShare({files:[downloaded]})}catch{}
+ el('share').hidden=!ok;
+ el('hint').hidden=false;
+ el('hint').textContent=ok?'Нажмите «Поделиться» и выберите сохранение в «Фото» или «Файлы».':inside?'Откройте файл в Safari и сохраните через «Поделиться».':'Используйте скачивание в браузере.';
+ el('notice').textContent=title+' · '+pretty(n);
+ }finally{downloadCtl=null;clearTimeout(timer)}
+}
+async function download(f){
+ clearDownload();el('notice').textContent='Получаем оригинал…';
+ if(f.size>128*1048576){
+  const one=(await request('ticket',{id:f.id})).ticket;
+  el('notice').textContent=f.title+' · '+pretty(f.size);
+  el('hint').hidden=false;
+  el('hint').textContent='Одноразовая ссылка действует 2 минуты. Скачивание продолжится в браузере. Оставьте компьютер включённым.';
+  if(inside){
+   grant=one;until=Date.now()+115000;
+   el('browser').dataset.large="yes";el('browser').hidden=false;
+  }else{
+   el('save').href='/download/'+one;el('save').removeAttribute('download');el('save').hidden=false;
+  }
+  return;
+ }
+ await receive((await request('ticket',{id:f.id})).ticket);
+ if(inside){
+  try{
+   grant=(await request('ticket',{id:f.id})).ticket;
+   until=Date.now()+115000;
+   el('browser').hidden=false;
+  }catch{}
+ }
+}
+el('share').onclick=async()=>{
+ try{await navigator.share({files:[downloaded]})}
+ catch(e){if(e.name!=='AbortError')el('hint').textContent=inside?'Откройте файл через Safari.':'Попробуйте скачать в браузере.'}
+};
+el('browser').onclick=()=>{
+ if(!grant||Date.now()>until){el('hint').textContent='Ссылка истекла. Нажмите файл повторно.';return}
+ const url=location.origin+'/tg5'+(el('browser').dataset.large==='yes'?'#large=':'#receive=')+grant;
+ if(window.TelegramWebviewProxy)window.TelegramWebviewProxy.postEvent('web_app_open_link',JSON.stringify({url,try_browser:'safari'}));
+ else window.open(url,'_blank','noopener');
+ grant='';el('browser').hidden=true;
+ el('hint').textContent='Если браузер не открылся, откройте /tg5 в Safari и войдите там.';
+};
+el('upload').onclick=()=>run('upload');
+async function run(action,file){
+ if(busy)return;
+ generation++;
+ busy=true;el('pick').disabled=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const status=el('status');status.textContent='Подключаемся…';
+ try{
+ if(action==='logout'){try{await request('logout')}finally{reset()} status.textContent='Вы вышли.';return}
+ if(action==='login'){
+ const fields=Object.fromEntries(new FormData(el('signin')));
+ el('signin').elements.password.value='';
+ const d=await request('login',fields);
+ token=d.token;el('who').textContent=d.name;el('signin').hidden=true;el('panel').hidden=false;el('tools').hidden=false;
+ }
+ if(action==='delete'){
+  stopPlayback();clearDownload();
+  el('original').hidden=el('confirmBox').hidden=true;
+  el('message').textContent='Удаляем из хранилища…';
+  try{
+   const answer=await rpc('delete',{id:file.id});
+   if(answer.deleted!==file.id)throw Error('Обновите список, чтобы проверить результат.');
+   cache.delete(file.id);
+   items=items.filter(f=>f.id!==file.id);
+   dismiss();meter(answer);render();
+   status.textContent=kind(file)==='photo'?'Фото удалено.':'Видео удалено.';
+  }catch(e){
+   if(!token)throw e;
+   status.textContent='';el('message').textContent='';
+   el('deleteError').textContent=e.name==='Error'?e.message:'Нет подтверждения. Обновите список.';
+   el('deleteError').hidden=el('remove').hidden=false;
+  }
+  return;
+ }
+ if(action==='download'){
+ el('progress').scrollIntoView?.();el('notice').scrollIntoView({block:'center'});
+ await download(file);el('download').hidden=true;status.textContent='';return;
+ }
+ clearDownload();el('notice').textContent='';
+ if(action==='upload')await upload();
+ el('files').replaceChildren();
+ const data=await rpc('list');
+ el('storage').hidden=false;
+ status.textContent='';el('live').style.background='#7de5b1';
+ meter(data);
+ fast=!!data.fast;pipeline=!!data.pipeline;items=data.files;
+ if(!items.some(x=>kind(x)===tab)&&items.length)tab=kind(items[0]);
+ if(!pipeline)status.textContent='Для просмотра обновите программу на ПК до версии 9.';
+ render();
+ }catch(e){if(action==='download'&&!el('overlay').hidden){if(e.name==='AbortError'){dismiss();status.textContent='Скачивание остановлено.';return}el('notice').textContent='Передача не завершена. Повторите попытку.';status.textContent='';return}el('live').style.background='#f99';el('notice').textContent='';status.scrollIntoView({block:'center'});status.textContent=e.name==='Error'?e.message:'Нет ответа. Проверьте интернет и повторите.'}
+ finally{el('progress').hidden=true;busy=false;el('pick').disabled=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+el('signin').onsubmit=e=>{e.preventDefault();run('login')};
+el('ping').onclick=()=>run('check');el('out').onclick=()=>run('logout');
+const large=new URLSearchParams(location.hash.slice(1)).get('large');
+if(large&&/^[a-zA-Z0-9_-]{43}$/.test(large)){
+ history.replaceState(null,'',location.pathname);
+ el('signin').hidden=true;modal('Сохранить в «Файлы»');el('download').hidden=true;
+ el('save').href='/download/'+large;el('save').hidden=false;
+ el('close').onclick=()=>location.replace('/tg5');
+ el('notice').textContent='Нажмите «Скачать в браузере» в течение 2 минут.';
+}
+const transfer=new URLSearchParams(location.hash.slice(1)).get('receive');
+if(transfer&&/^[a-zA-Z0-9_-]{43}$/.test(transfer)){
+ history.replaceState(null,'',location.pathname);
+ el('signin').hidden=true;modal('Сохранение файла');
+ el('download').hidden=true;el('close').onclick=()=>location.replace('/tg5');
+ el('status').textContent='Получаем файл…';
+ receive(transfer).then(()=>el('status').textContent='Готово').catch(e=>el('notice').textContent='Не удалось получить файл. Откройте его заново из бота.').finally(()=>el('progress').hidden=true);
+}
+</script></body></html>

@@ -1,0 +1,3 @@
+-r ../outputs/MemoShuttle/requirements.txt
+-r win/app/requirements.txt
+playwright
