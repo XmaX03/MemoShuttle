@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="850" viewBox="0 0 1480 850" font-family="Arial, sans-serif" fill="#111"><title>ER-диаграмма баз данных MemoShuttle</title>
+<rect width="1480" height="850" fill="white"/>
+<text x="740" y="46" text-anchor="middle" font-size="30" font-weight="700">ER-диаграмма баз данных MemoShuttle</text>
+<path d="M32 70H1448 M32 735H1448 M484 90V715" stroke="#111" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="258" y="116" text-anchor="middle" font-size="21" font-weight="700">Сервер  ·  accounts.sqlite3</text>
+<text x="968" y="116" text-anchor="middle" font-size="21" font-weight="700">Хранилище профиля  ·  storage.sqlite3</text>
+<rect x="68" y="164" width="380" height="44" fill="#eeeeee"/>
+<path d="M68 164h380v224h-380Z M68 208h380" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="258" y="193" text-anchor="middle" font-size="23" font-weight="700">accounts</text>
+<text x="112" y="233" text-anchor="middle" font-size="16" font-weight="700">PK</text>
+<text x="171" y="233" text-anchor="start" font-size="19" font-weight="400">name</text>
+<text x="341" y="233" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M68 244h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="112" y="269" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="171" y="269" text-anchor="start" font-size="19" font-weight="400">hash</text>
+<text x="341" y="269" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M68 280h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="112" y="305" text-anchor="middle" font-size="16" font-weight="700">UK</text>
+<text x="171" y="305" text-anchor="start" font-size="19" font-weight="400">device</text>
+<text x="341" y="305" text-anchor="start" font-size="17" font-weight="400">BLOB</text>
+<path d="M68 316h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="112" y="341" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="171" y="341" text-anchor="start" font-size="19" font-weight="400">failures</text>
+<text x="341" y="341" text-anchor="start" font-size="17" font-weight="400">INTEGER</text>
+<path d="M68 352h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="112" y="377" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="171" y="377" text-anchor="start" font-size="19" font-weight="400">retry</text>
+<text x="341" y="377" text-anchor="start" font-size="17" font-weight="400">REAL</text>
+<path d="M156 208v180" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<path d="M326 208v180" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<rect x="68" y="541" width="380" height="44" fill="#eeeeee"/>
+<path d="M68 541h380v152h-380Z M68 585h380" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="258" y="570" text-anchor="middle" font-size="23" font-weight="700">login_history</text>
+<text x="112" y="610" text-anchor="middle" font-size="16" font-weight="700">PK</text>
+<text x="171" y="610" text-anchor="start" font-size="19" font-weight="400">name</text>
+<text x="341" y="610" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M68 621h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="112" y="646" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="171" y="646" text-anchor="start" font-size="19" font-weight="400">device</text>
+<text x="341" y="646" text-anchor="start" font-size="17" font-weight="400">BLOB</text>
+<path d="M68 657h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="112" y="682" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="171" y="682" text-anchor="start" font-size="19" font-weight="400">display</text>
+<text x="341" y="682" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M156 585v108" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<path d="M326 585v108" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<rect x="532" y="294" width="380" height="44" fill="#eeeeee"/>
+<path d="M532 294h380v260h-380Z M532 338h380" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="722" y="323" text-anchor="middle" font-size="23" font-weight="700">files</text>
+<text x="576" y="363" text-anchor="middle" font-size="16" font-weight="700">PK</text>
+<text x="635" y="363" text-anchor="start" font-size="19" font-weight="400">id</text>
+<text x="805" y="363" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M532 374h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="576" y="399" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="635" y="399" text-anchor="start" font-size="19" font-weight="400">title</text>
+<text x="805" y="399" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M532 410h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="576" y="435" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="635" y="435" text-anchor="start" font-size="19" font-weight="400">size</text>
+<text x="805" y="435" text-anchor="start" font-size="17" font-weight="400">INTEGER</text>
+<path d="M532 446h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="576" y="471" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="635" y="471" text-anchor="start" font-size="19" font-weight="400">received</text>
+<text x="805" y="471" text-anchor="start" font-size="17" font-weight="400">INTEGER</text>
+<path d="M532 482h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="576" y="507" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="635" y="507" text-anchor="start" font-size="19" font-weight="400">owner</text>
+<text x="805" y="507" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M532 518h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="576" y="543" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="635" y="543" text-anchor="start" font-size="19" font-weight="400">touched</text>
+<text x="805" y="543" text-anchor="start" font-size="17" font-weight="400">REAL</text>
+<path d="M620 338v216" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<path d="M790 338v216" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<rect x="1052" y="164" width="380" height="44" fill="#eeeeee"/>
+<path d="M1052 164h380v152h-380Z M1052 208h380" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1242" y="193" text-anchor="middle" font-size="23" font-weight="700">blocks</text>
+<text x="1096" y="233" text-anchor="middle" font-size="16" font-weight="700">PK, FK</text>
+<text x="1155" y="233" text-anchor="start" font-size="19" font-weight="400">id</text>
+<text x="1325" y="233" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M1052 244h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="1096" y="269" text-anchor="middle" font-size="16" font-weight="700">PK</text>
+<text x="1155" y="269" text-anchor="start" font-size="19" font-weight="400">pos</text>
+<text x="1325" y="269" text-anchor="start" font-size="17" font-weight="400">INTEGER</text>
+<path d="M1052 280h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="1096" y="305" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="1155" y="305" text-anchor="start" font-size="19" font-weight="400">data</text>
+<text x="1325" y="305" text-anchor="start" font-size="17" font-weight="400">BLOB</text>
+<path d="M1140 208v108" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<path d="M1310 208v108" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<rect x="1052" y="541" width="380" height="44" fill="#eeeeee"/>
+<path d="M1052 541h380v116h-380Z M1052 585h380" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1242" y="570" text-anchor="middle" font-size="23" font-weight="700">previews</text>
+<text x="1096" y="610" text-anchor="middle" font-size="16" font-weight="700">PK, FK</text>
+<text x="1155" y="610" text-anchor="start" font-size="19" font-weight="400">id</text>
+<text x="1325" y="610" text-anchor="start" font-size="17" font-weight="400">TEXT</text>
+<path d="M1052 621h380" stroke="#111" stroke-width="0.65" stroke-dasharray="none" fill="none"/>
+<text x="1096" y="646" text-anchor="middle" font-size="16" font-weight="700"></text>
+<text x="1155" y="646" text-anchor="start" font-size="19" font-weight="400">jpeg</text>
+<text x="1325" y="646" text-anchor="start" font-size="17" font-weight="400">BLOB</text>
+<path d="M1140 585v72" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<path d="M1310 585v72" stroke="#111" stroke-width="0.9" stroke-dasharray="none" fill="none"/>
+<path d="M258 388V541" stroke="#111" stroke-width="2" stroke-dasharray="7 5" fill="none"/>
+<path d="M246 398h24 M246 406h24 M246 541L258 519L270 541" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<circle cx="258" cy="508" r="7" stroke="#111" stroke-width="2" fill="white"/>
+<text x="278" y="461" text-anchor="start" font-size="18" font-weight="400">device</text>
+<path d="M912 351H982V226H1052" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M922 340v22 M930 340v22" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M1052 215L1030 226L1052 237" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<circle cx="1019" cy="226" r="7" stroke="#111" stroke-width="2" fill="white"/>
+<path d="M912 496H982V603H1052" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M922 485v22 M930 485v22" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M1041 592v22" stroke="#111" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<circle cx="1019" cy="603" r="7" stroke="#111" stroke-width="2" fill="white"/>
+<text x="740" y="770" text-anchor="middle" font-size="18" font-weight="400">PK — первичный ключ        FK — внешний ключ        UK — уникальный ключ</text>
+<text x="740" y="806" text-anchor="middle" font-size="18" font-weight="400">Сплошная линия — связь по внешнему ключу SQLite. Пунктир — логическая связь по полю device.</text>
+</svg>

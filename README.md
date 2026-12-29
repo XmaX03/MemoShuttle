@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="outputs/MemoShuttle/shuttle.png" width="132" alt="Логотип MemoShuttle">
+  <img src="MemoShuttle-GitHub/outputs/MemoShuttle/shuttle.png" width="132" alt="Логотип MemoShuttle">
   <h1>MemoShuttle</h1>
   <p>Личное хранилище на домашнем компьютере с доступом из Telegram</p>
 </div>
@@ -54,15 +54,17 @@ Mac хранит учётные записи и обрабатывает сод�
 
 ## Как устроен репозиторий
 
+[Базы данных и примеры SQL](README%20for%20BD.md) · [ER-диаграмма](database/memoshuttle-er.png)
+
 | Компонент | Технологии и исходники |
 |---|---|
-| Мини-приложение | HTML, CSS, JavaScript · [menu.html](outputs/MemoShuttle/menu.html) |
-| HTTP-сервер и публикация | Python, asyncio, aiohttp, Tailscale Funnel · [check_server.py](outputs/MemoShuttle/check_server.py) |
-| Авторизация и передача запросов | Argon2id, SQLite, WebSocket · [accounts.py](outputs/MemoShuttle/accounts.py) |
-| Клиент Windows | Python, tkinter, websocket-client · [app.py](work/win/app/app.py) |
-| Хранение и перенос | SQLite · [vault.py](work/win/app/vault.py), [relocate.py](work/win/app/relocate.py) |
-| Обработка медиа | FFmpeg · [preview.py](work/win/app/preview.py), [viewer.py](work/win/app/viewer.py) |
-| Запуск сборки Windows | Go · [main.go](work/launcher/main.go) |
+| Мини-приложение | HTML, CSS, JavaScript · [menu.html](MemoShuttle-GitHub/outputs/MemoShuttle/menu.html) |
+| HTTP-сервер и публикация | Python, asyncio, aiohttp, Tailscale Funnel · [check_server.py](MemoShuttle-GitHub/outputs/MemoShuttle/check_server.py) |
+| Авторизация и передача запросов | Argon2id, SQLite, WebSocket · [accounts.py](MemoShuttle-GitHub/outputs/MemoShuttle/accounts.py) |
+| Клиент Windows | Python, tkinter, websocket-client · [app.py](MemoShuttle-GitHub/work/win/app/app.py) |
+| Хранение и перенос | SQLite · [vault.py](MemoShuttle-GitHub/work/win/app/vault.py), [relocate.py](MemoShuttle-GitHub/work/win/app/relocate.py) |
+| Обработка медиа | FFmpeg · [preview.py](MemoShuttle-GitHub/work/win/app/preview.py), [viewer.py](MemoShuttle-GitHub/work/win/app/viewer.py) |
+| Запуск сборки Windows | Go · [main.go](MemoShuttle-GitHub/work/launcher/main.go) |
 
 В Git находятся исходники. Готовая программа, встроенная среда Windows, локальные зависимости и рабочие базы исключены. Для своего развёртывания потребуется подготовить окружение, настроить Funnel и кнопку бота, согласовать адрес Windows-клиента и допустимый источник запросов на сервере. Клонирования репозитория для запуска всей системы недостаточно.
 
